@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georreferenciación para la Ecoalfabetización Crítica | RED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e5128 0%, #4e9f3d 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1a 0%, #1e5128 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .subtitle-eco {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: white;
+            color: #1e5128;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: #ffd700;
+        }
+        
+        .nav-btn.active {
+            background: #4e9f3d;
+            color: white;
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            color: #1e5128;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #4e9f3d;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #4e9f3d;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        h4 {
+            color: #1e5128;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4e9f3d;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+
+        .critical-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #d32f2f;
+        }
+        
+        .highlight {
+            background: #ffd700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .highlight-green {
+            background: #c8e6c9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #1e5128;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #4e9f3d;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .steps-container {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #4e9f3d;
+            position: relative;
+            padding-left: 80px;
+            min-height: 100px;
+        }
+
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4e9f3d;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .example-card {
+            background: white;
+            border: 2px solid #4e9f3d;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .example-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: scale(1.02);
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            border: 3px solid #4e9f3d;
+            margin: 20px 0;
+        }
+        
+        .btn-primary {
+            background: #4e9f3d;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background: #1e5128;
+            transform: scale(1.05);
+        }
+
+        .btn-external {
+            background: #2196f3;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95em;
+            margin: 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-external:hover {
+            background: #1976d2;
+            transform: scale(1.05);
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #d32f2f;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #4e9f3d;
+            margin: 15px 0;
+        }
+
+        blockquote {
+            border-left: 4px solid #4e9f3d;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+            background: #f5f5f5;
+            padding: 15px 20px;
+            border-radius: 5px;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .dimension-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #4e9f3d;
+            transition: all 0.3s ease;
+        }
+
+        .dimension-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .dimension-emoji {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                padding-left: 20px;
+            }
+
+            .step::before {
+                position: static;
+                transform: none;
+                margin-bottom: 15px;
+            }
+
+            .map-embed {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Recurso Educativo Digital (RED)</h1>
+            <p style="font-size: 1.4em; font-weight: 600; margin-top: 20px; margin-bottom: 5px; color: #ffffff; line-height: 1.5;">
+                Georreferenciación para la Ecoalfabetización Crítica:
+            </p>
+            <p style="font-size: 1.2em; font-weight: 500; margin-top: 5px; color: #ffffff; line-height: 1.4;">
+                Mapeo de Biodiversidad como Herramienta de Transformación Socioambiental
+            </p>
+            <div class="subtitle-eco" style="margin-top: 20px;">
+                <strong>🎯 Innovación Educativa:</strong> TIC • Pensamiento Sistémico • Aprendizaje Situado • Ecoturismo Sostenible
+            </div>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('introduccion')">🎯 Introducción</button>
+            <button class="nav-btn" onclick="showSection('problema')">🌐 El Problema</button>
+            <button class="nav-btn" onclick="showSection('conceptos')">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('metodologia')">🛠️ Metodología</button>
+            <button class="nav-btn" onclick="showSection('herramientas')">💻 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicacion')">✏️ Aplícalo</button>
+            <button class="nav-btn" onclick="showSection('evaluacion')">📝 Evaluación</button>
+        </div>
+
+        <!-- ==================== SECCIÓN 0: INTRODUCCIÓN AL RED ==================== -->
+        <div id="introduccion" class="section active">
+            <h2 style="text-align: center; color: #1e5128; margin-bottom: 30px;">🎯 Bienvenido/a al Recurso Educativo Digital</h2>
+            
+            <!-- Presentación del RED -->
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; margin-bottom: 30px; border-left: 6px solid #4e9f3d;">
+                <h3 style="color: #1e5128; margin-bottom: 15px;">📖 Sobre Este Recurso</h3>
+                <p style="font-size: 1.1em; line-height: 1.8; color: #2e7d32;">
+                    Este Recurso Educativo Digital (RED) es una herramienta pedagógica diseñada para transformar 
+                    la forma en que comprendemos y documentamos la biodiversidad. Combina <strong>pedagogías críticas</strong>, 
+                    <strong>herramientas digitales</strong> y <strong>práctica reflexiva</strong> para formar agentes 
+                    de cambio comprometidos con la defensa territorial y la justicia ambiental.
+                </p>
+            </div>
+
+            <!-- Objetivo General -->
+            <div class="info-box" style="background: white; border-left: 6px solid #ff6f00; margin-bottom: 30px;">
+                <h3 style="color: #e65100; margin-bottom: 15px;">🎓 Objetivo General del RED</h3>
+                <p style="font-size: 1.05em; line-height: 1.8; color: #333;">
+                    Desarrollar competencias de <strong>ecoalfabetización crítica</strong> mediante el uso ético 
+                    y político de herramientas digitales de <strong>mapeo y georreferenciación</strong> para identificar, 
+                    documentar y proteger biodiversidad, transformando la relación del usuario con el territorio desde una 
+                    perspectiva sistémica y comprometida con la justicia socioambiental.
+                </p>
+            </div>
+
+            <!-- Objetivos Específicos -->
+            <div style="background: #fff3e0; padding: 30px; border-radius: 15px; margin-bottom: 30px; border: 3px solid #ff9800;">
+                <h3 style="color: #e65100; margin-bottom: 20px; text-align: center;">🎯 Objetivos Específicos del RED</h3>
+                
+                <div class="tools-grid">
+                    <div class="tool-card" style="background: white; border-left: 4px solid #4caf50;">
+                        <div class="icon">🧠</div>
+                        <h4 style="color: #1e5128;">OE1: Pensamiento Crítico</h4>
+                        <p>Desarrollar pensamiento crítico sobre la dimensión política y ética de la georreferenciación de biodiversidad, superando visiones técnico-instrumentales.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 4px solid #2196f3;">
+                        <div class="icon">🛠️</div>
+                        <h4 style="color: #1565c0;">OE2: Competencias Técnicas</h4>
+                        <p>Fortalecer competencias técnicas en el uso de herramientas digitales de mapeo (iNaturalist, Google My Maps) para documentar biodiversidad de forma ética y responsable.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 4px solid #9c27b0;">
+                        <div class="icon">🔗</div>
+                        <h4 style="color: #7b1fa2;">OE3: Pensamiento Sistémico</h4>
+                        <p>Promover pensamiento sistémico que permita comprender las interrelaciones entre elementos del ecosistema y las causas estructurales de los conflictos socioambientales.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 4px solid #f44336;">
+                        <div class="icon">🔒</div>
+                        <h4 style="color: #c62828;">OE4: Protocolos Éticos</h4>
+                        <p>Formar en protocolos éticos de manejo de datos territoriales, especialmente la protección de información sensible sobre especies en peligro de extinción.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 4px solid #ff9800;">
+                        <div class="icon">⚡</div>
+                        <h4 style="color: #ef6c00;">OE5: Transformación</h4>
+                        <p>Inspirar transformación de prácticas educativas, investigativas y comunitarias hacia enfoques de ecoalfabetización crítica y defensa territorial.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- El Problema que Aborda -->
+            <div class="critical-box" style="margin-bottom: 30px;">
+                <h3 style="color: #c62828; margin-bottom: 15px;">🚨 ¿Qué Problema Aborda Este RED?</h3>
+                <p style="font-size: 1.05em; line-height: 1.8; margin-bottom: 15px;">
+                    El mapeo de biodiversidad en contextos de ecoturismo y conservación frecuentemente se aborda 
+                    desde una <strong>perspectiva técnica-neutral</strong>, sin cuestionar las dimensiones políticas, 
+                    éticas y sociales que implica georreferenciar especies y ecosistemas.
+                </p>
+                
+                <div class="tools-grid" style="margin-top: 20px;">
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #f44336;">
+                        <h4 style="color: #c62828; margin-bottom: 10px;">❌ Visión Instrumentalista</h4>
+                        <p>La georreferenciación se enseña como mera técnica (ubicar puntos en mapas), ignorando <strong>para qué y para quién</strong> se mapea.</p>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #ff9800;">
+                        <h4 style="color: #e65100; margin-bottom: 10px;">❌ Extractivismo de Datos</h4>
+                        <p>Recolección de información sin beneficio claro para comunidades locales. Datos controlados por instituciones externas.</p>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #ff6f00;">
+                        <h4 style="color: #ef6c00; margin-bottom: 10px;">❌ Falta de Pensamiento Sistémico</h4>
+                        <p>Se mapean especies aisladas sin comprender relaciones ecosistémicas ni causas estructurales de pérdida de biodiversidad.</p>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #9c27b0;">
+                        <h4 style="color: #7b1fa2; margin-bottom: 10px;">❌ Desconocimiento de Riesgos Éticos</h4>
+                        <p>Publicación de coordenadas exactas de especies en peligro sin protocolos de seguridad, facilitando caza furtiva o tráfico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conceptualización: 5 Elementos Articulados -->
+            <div style="background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); padding: 35px; border-radius: 15px; margin-bottom: 30px; border: 4px solid #ffa726;">
+                <h3 style="color: #e65100; margin-bottom: 20px; text-align: center; font-size: 1.5em;">💡 Conceptualización: Herramientas Digitales para Transformar la Educación Ambiental</h3>
+                
+                <p style="font-size: 1.1em; text-align: center; margin-bottom: 30px; color: #ef6c00; font-weight: bold;">
+                    Este RED usa <span style="background: #ff9800; color: white; padding: 5px 10px; border-radius: 5px;">HERRAMIENTAS DIGITALES</span> 
+                    para <span style="background: #4caf50; color: white; padding: 5px 10px; border-radius: 5px;">TRANSFORMAR LA EDUCACIÓN AMBIENTAL</span>
+                    <br><br>
+                    A través de la articulación de:
+                </p>
+
+                <div class="dimensions-grid" style="margin-bottom: 25px;">
+                    <div class="dimension-card" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border: 3px solid #4caf50;">
+                        <span class="dimension-emoji">🧠</span>
+                        <h4 style="color: #1b5e20;">1. Ecoalfabetización Crítica</h4>
+                        <p style="color: #2e7d32;">Marco teórico: David Orr, Paulo Freire, Fritjof Capra. Educación ambiental que cuestiona relaciones de poder.</p>
+                    </div>
+
+                    <div class="dimension-card" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border: 3px solid #2196f3;">
+                        <span class="dimension-emoji">🌍</span>
+                        <h4 style="color: #0d47a1;">2. Pensamiento Sistémico</h4>
+                        <p style="color: #1565c0;">Comprensión de interrelaciones ecosistémicas. Análisis de causas estructurales, no solo síntomas.</p>
+                    </div>
+
+                    <div class="dimension-card" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); border: 3px solid #9c27b0;">
+                        <span class="dimension-emoji">🛠️</span>
+                        <h4 style="color: #4a148c;">3. Georreferenciación Pedagógica</h4>
+                        <p style="color: #6a1b9a;">Mapeo no como fin, sino como medio para comprender territorio. Tecnología al servicio de reflexión crítica.</p>
+                    </div>
+
+                    <div class="dimension-card" style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border: 3px solid #e91e63;">
+                        <span class="dimension-emoji">🎯</span>
+                        <h4 style="color: #880e4f;">4. Ética y Protección de Datos</h4>
+                        <p style="color: #ad1457;">Responsabilidad en el manejo de información sensible. Respeto por conocimiento tradicional y comunitario.</p>
+                    </div>
+
+                    <div class="dimension-card" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 3px solid #ff9800;">
+                        <span class="dimension-emoji">💪</span>
+                        <h4 style="color: #e65100;">5. Enfoque Transformador</h4>
+                        <p style="color: #ef6c00;">Pasar del "mapear para conocer" al "mapear para transformar". Ciencia ciudadana como acto político.</p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; border-left: 6px solid #4caf50; margin-top: 25px;">
+                    <p style="font-size: 1.15em; text-align: center; color: #1b5e20; font-weight: bold; line-height: 1.8;">
+                        ✨ Este RED integra estos cinco elementos en un <span style="color: #f57c00;">viaje pedagógico crítico</span> que:<br><br>
+                        ✅ No separa teoría de práctica<br>
+                        ✅ No presenta la tecnología como neutral<br>
+                        ✅ No invisibiliza conflictos de poder<br>
+                        ✅ No extrae conocimiento sin retribuir<br><br>
+                        <span style="font-size: 1.3em; color: #c62828;">
+                            Es un recurso que EDUCA y POLITIZA,<br>
+                            que ENSEÑA y TRANSFORMA.
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Justificación y Pertinencia -->
+            <div style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); padding: 35px; border-radius: 15px; margin-bottom: 30px; border: 4px solid #0288d1;">
+                <h3 style="color: #01579b; margin-bottom: 20px; text-align: center; font-size: 1.4em;">📋 Justificación y Pertinencia del RED</h3>
+                
+                <div style="background: white; padding: 25px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #0288d1;">
+                    <h4 style="color: #01579b; margin-bottom: 15px;">🌍 ¿Por Qué Este RED Es Necesario?</h4>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333; margin-bottom: 15px;">
+                        En la <strong>Amazonía colombiana</strong>, la conservación de biodiversidad enfrenta desafíos únicos que requieren 
+                        enfoques educativos innovadores. Este RED surge de la necesidad de:
+                    </p>
+                    <ul style="font-size: 1.05em; line-height: 1.8; color: #333;">
+                        <li><strong>Formar agentes críticos:</strong> Profesionales capaces de usar tecnología sin reproducir lógicas extractivistas</li>
+                        <li><strong>Fortalecer capacidades locales:</strong> Comunidades que controlen sus propios datos territoriales</li>
+                        <li><strong>Articular saberes:</strong> Conocimiento científico y tradicional en diálogo horizontal</li>
+                        <li><strong>Documentar responsablemente:</strong> Proteger especies en peligro mientras se visibiliza biodiversidad</li>
+                        <li><strong>Democratizar tecnologías:</strong> Herramientas de mapeo accesibles para educación y ecoturismo</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #0097a7;">
+                    <h4 style="color: #006064; margin-bottom: 15px;">🎓 Pertinencia para el Doctorado en Educación y Cultura Ambiental</h4>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333; margin-bottom: 15px;">
+                        Este recurso es pertinente para el programa doctoral porque:
+                    </p>
+                    <ul style="font-size: 1.05em; line-height: 1.8; color: #333;">
+                        <li><strong>Aborda cultura ambiental crítica:</strong> Va más allá de cambios de comportamiento individual hacia transformación estructural</li>
+                        <li><strong>Sitúa la educación en territorio:</strong> Aprendizaje anclado en realidades amazónicas, no abstracto</li>
+                        <li><strong>Integra tecnología críticamente:</strong> No como fin sino como medio para ecoalfabetización</li>
+                        <li><strong>Promueve investigación-acción:</strong> Herramientas para documentar y transformar realidades socioambientales</li>
+                        <li><strong>Fortalece educación comunitaria:</strong> Recursos aplicables en contextos de ecoturismo y conservación participativa</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; border-left: 5px solid #00838f;">
+                    <h4 style="color: #004d40; margin-bottom: 15px;">🌿 Contexto Amazónico</h4>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333;">
+                        Este RED responde a necesidades concretas de formación en la región amazónica, donde la presión sobre territorios 
+                        y ecosistemas requiere respuestas educativas urgentes y transformadoras. La metodología presentada puede aplicarse 
+                        en diversos contextos de alta biodiversidad y conflictividad socioambiental.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ¿Qué Encontrarás en Este RED? -->
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 35px; border-radius: 15px; margin-bottom: 30px; border: 4px solid #8e24aa;">
+                <h3 style="color: #4a148c; margin-bottom: 20px; text-align: center; font-size: 1.4em;">📚 ¿Qué Encontrarás en Este RED?</h3>
+                
+                <div class="tools-grid">
+                    <div class="tool-card" style="background: white; border-left: 5px solid #4caf50;">
+                        <div class="icon">🧠</div>
+                        <h4 style="color: #1b5e20;">Fundamentos Teóricos</h4>
+                        <p>Ecoalfabetización crítica, pensamiento sistémico y georreferenciación como acto político. Bases conceptuales sólidas desde Paulo Freire, David Orr y Fritjof Capra.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 5px solid #2196f3;">
+                        <div class="icon">🛠️</div>
+                        <h4 style="color: #0d47a1;">Tutoriales Prácticos</h4>
+                        <p>Guías paso a paso para usar iNaturalist, Google My Maps y otras herramientas de georreferenciación. Aprende haciendo con instrucciones claras y capturas de pantalla.</p>
+                    </div>
+
+
+                    <div class="tool-card" style="background: white; border-left: 5px solid #f44336;">
+                        <div class="icon">🔒</div>
+                        <h4 style="color: #c62828;">Protocolos Éticos</h4>
+                        <p>Aprende a proteger información sensible sobre especies en peligro. Estrategias concretas para mapear responsablemente: difuminación, permisos, capas privadas.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 5px solid #9c27b0;">
+                        <div class="icon">🎮</div>
+                        <h4 style="color: #4a148c;">Evaluación Interactiva</h4>
+                        <p>Quiz con feedback formativo, preguntas reflexivas provocadoras y espacios para debate colectivo. No solo evalúa: transforma tu comprensión del territorio.</p>
+                    </div>
+
+                    <div class="tool-card" style="background: white; border-left: 5px solid #00bcd4;">
+                        <div class="icon">📚</div>
+                        <h4 style="color: #006064;">Recursos Complementarios</h4>
+                        <p>Lecturas, videos, comunidades de práctica y cursos en línea curados. Rutas para profundizar en ecoalfabetización crítica y ciencia ciudadana responsable.</p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 25px; border-left: 5px solid #8e24aa;">
+                    <p style="font-size: 1.05em; text-align: center; color: #4a148c; font-weight: bold;">
+                        📊 En total: <span style="color: #e91e63;">7 secciones completas</span> • 
+                        <span style="color: #e91e63;">3 tutoriales detallados</span> • 
+                        <span style="color: #e91e63;">1 mapa interactivo real</span> • 
+                        <span style="color: #e91e63;">Quiz + reflexiones críticas</span> • 
+                        <span style="color: #e91e63;">30+ recursos complementarios</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Llamado a la Acción -->
+            <div style="background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); padding: 30px; border-radius: 15px; text-align: center; border: 3px solid #00897b; margin-top: 30px;">
+                <h3 style="color: #004d40; margin-bottom: 15px;">🚀 ¿Listo/a para Comenzar?</h3>
+                <p style="font-size: 1.1em; color: #00695c; margin-bottom: 20px; line-height: 1.7;">
+                    Este recurso está diseñado para que lo explores a tu ritmo. Puedes navegar libremente 
+                    entre las secciones usando los botones superiores, o seguir el recorrido sugerido de 
+                    izquierda a derecha.
+                </p>
+                <p style="font-size: 1.05em; color: #00796b; font-style: italic;">
+                    💡 <strong>Sugerencia:</strong> Comienza por "El Problema" para contextualizar, 
+                    continúa con "Conceptos" para fundamentar, y luego explora las herramientas prácticas.
+                </p>
+                <button onclick="showSection('problema')" style="background: #4caf50; color: white; padding: 15px 40px; border: none; border-radius: 30px; font-size: 1.1em; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s;">
+                    Comenzar Exploración →
+                </button>
+            </div>
+
+            <!-- Créditos -->
+            <div style="margin-top: 30px; padding: 25px; background: #f5f5f5; border-radius: 10px; border-left: 5px solid #1e5128;">
+                <h4 style="color: #1e5128; text-align: center; margin-bottom: 15px;">📄 Créditos</h4>
+                <p style="color: #666; font-size: 1em; text-align: center; line-height: 1.8;">
+                    <strong>Autora:</strong> Yeimy Patricia Meneses Vanegas<br>
+                    <strong>Programa:</strong> Doctorado en Educación y Cultura Ambiental<br>
+                    <strong>Institución:</strong> Universidad de la Amazonía<br>
+                    <strong>Contexto:</strong> Amazonía Colombiana<br>
+                    <strong>Año:</strong> 2025
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 1: EL PROBLEMA GLOBAL ==================== -->
+        <div id="problema" class="section">
+            <h2>🌐 ¿Por Qué Este Recurso?</h2>
+            
+            <div class="critical-box" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left: 5px solid #4caf50;">
+                <p style="font-size: 1.05em; line-height: 1.7; color: #1b5e20;">
+                    Enfrentamos una <span class="highlight" style="background-color: #81c784; color: #1b5e20;">crisis socioambiental global</span> que requiere respuestas educativas urgentes:
+                </p>
+                <ul style="margin-top: 15px; color: #2e7d32; font-size: 1.05em;">
+                    <li><strong>Contaminación de los cuerpos de agua</strong></li>
+                    <li><strong>Deforestación</strong></li>
+                    <li><strong>Pérdida de biodiversidad</strong></li>
+                    <li><strong>Calentamiento global</strong></li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p style="font-size: 1.05em; text-align: center;">
+                    <strong>Estos problemas están interconectados</strong> y requieren <span class="highlight">pensamiento sistémico</span> para comprenderlos y transformarlos.
+                </p>
+            </div>
+
+            <h3>🎓 El Desafío Educativo</h3>
+            
+            <div class="info-box">
+                <p><strong>La educación ambiental tradicional es:</strong></p>
+                <ul style="font-size: 1.05em;">
+                    <li>❌ <strong>Descontextualizada:</strong> Alejada del territorio local</li>
+                    <li>❌ <strong>Fragmentada:</strong> Sin visión sistémica</li>
+                    <li>❌ <strong>Individual:</strong> Solo acciones personales, sin cuestionar estructuras</li>
+                </ul>
+            </div>
+
+            <div class="solution-card">
+                <h3 style="text-align: center;">✅ La Propuesta: TIC + Georreferenciación + Pensamiento Crítico</h3>
+                <p style="text-align: center; font-size: 1.05em; margin-bottom: 20px;">
+                    Este RED usa herramientas digitales para transformar la educación ambiental mediante:
+                </p>
+                
+                <div class="dimensions-grid">
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">🗺️</span>
+                        <h4>Situar</h4>
+                        <p>Aprender desde el territorio real</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">🔗</span>
+                        <h4>Conectar</h4>
+                        <p>Ver relaciones sistémicas</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">🧠</span>
+                        <h4>Cuestionar</h4>
+                        <p>Analizar causas estructurales</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">🚶</span>
+                        <h4>Experimentar</h4>
+                        <p>Aprender haciendo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 25px;">
+                <p style="font-size: 1.05em;">
+                    <strong>🎯 Objetivo:</strong> Proporcionar una metodología práctica para que docentes y estudiantes puedan <strong>mapear biodiversidad</strong>, <strong>desarrollar pensamiento sistémico</strong>, <strong>fomentar ecoalfabetización crítica</strong> y <strong>generar datos útiles</strong> para conservación y defensa territorial.
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 2: CONCEPTOS CLAVE ==================== -->
+        <div id="conceptos" class="section">
+            <h2>📚 Conceptos Fundamentales</h2>
+
+            <h3>🗺️ 1. Georreferenciación</h3>
+            <div class="info-box">
+                <p><strong>Definición:</strong> Es el proceso de asignar <span class="highlight">coordenadas geográficas</span> (latitud y longitud) a elementos del mundo real, permitiendo ubicarlos con precisión en un mapa digital.</p>
+                <p style="margin-top: 10px;"><strong>¿Para qué sirve en educación ambiental?</strong></p>
+                <ul>
+                    <li>Documentar la ubicación exacta de especies, ecosistemas y problemáticas</li>
+                    <li>Crear bases de datos espaciales que permitan análisis y toma de decisiones</li>
+                    <li>Generar evidencia geográfica para defensa de territorios</li>
+                    <li>Facilitar el monitoreo de cambios ambientales a lo largo del tiempo</li>
+                    <li>Comunicar información ambiental de forma visual e intuitiva</li>
+                </ul>
+            </div>
+
+            <h3>🌿 2. Mapeo de Biodiversidad</h3>
+            <div class="info-box">
+                <p><strong>Definición:</strong> Es el registro, documentación y visualización de la <span class="highlight">distribución espacial de especies</span> vegetales, animales y microorganismos en un territorio determinado.</p>
+                <p style="margin-top: 10px;"><strong>Importancia:</strong></p>
+                <ul>
+                    <li>Identificar zonas de alta biodiversidad (hotspots) que requieren protección</li>
+                    <li>Detectar especies amenazadas o en peligro de extinción</li>
+                    <li>Comprender patrones de distribución y migración</li>
+                    <li>Evaluar efectos de actividades humanas sobre ecosistemas</li>
+                    <li>Integrar conocimientos científicos con saberes locales e indígenas</li>
+                </ul>
+            </div>
+
+            <h3>🧠 3. Ecoalfabetización Crítica</h3>
+            <div class="info-box">
+                <p><strong>Definición:</strong> Capacidad de comprender los <span class="highlight">principios ecológicos que organizan la vida</span>, desarrollando simultáneamente una <span class="highlight">conciencia crítica</span> sobre las causas sociales, económicas y políticas de la crisis ambiental.</p>
+                
+                <div class="dimensions-grid">
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">📚</span>
+                        <h4>Cognitiva</h4>
+                        <p>Conocer ciclos, flujos de energía, redes tróficas, patrones ecológicos</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">❤️</span>
+                        <h4>Emocional</h4>
+                        <p>Conexión afectiva con la naturaleza, empatía con seres vivos</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">⚖️</span>
+                        <h4>Ética</h4>
+                        <p>Responsabilidad, valores ambientales, dilemas morales</p>
+                    </div>
+                    <div class="dimension-card">
+                        <span class="dimension-emoji">🏛️</span>
+                        <h4>Política</h4>
+                        <p>Comprender poder, justicia ambiental, transformación social</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🔄 4. Pensamiento Sistémico</h3>
+            <div class="info-box">
+                <p><strong>Definición:</strong> Capacidad de ver <span class="highlight">interconexiones</span> en lugar de elementos aislados, comprender <span class="highlight">patrones de cambio</span> en lugar de instantáneas estáticas.</p>
+                <p style="margin-top: 10px;"><strong>Características clave:</strong></p>
+                <ul>
+                    <li><strong>Ver el bosque Y los árboles:</strong> Comprender tanto detalles como el conjunto</li>
+                    <li><strong>Identificar retroalimentaciones:</strong> Ciclos que se refuerzan o se balancean</li>
+                    <li><strong>Reconocer emergencia:</strong> El todo es más que la suma de las partes</li>
+                    <li><strong>Pensar en escalas:</strong> Local conectado con regional, nacional, global</li>
+                    <li><strong>Comprender retardos:</strong> Causas y efectos separados en el tiempo</li>
+                </ul>
+            </div>
+
+            <h3>🌳 5. Ecoturismo Sostenible</h3>
+            <div class="info-box">
+                <p><strong>Definición:</strong> Turismo responsable en áreas naturales que <span class="highlight">conserva el ambiente</span>, <span class="highlight">respeta comunidades locales</span> y genera <span class="highlight">educación ambiental</span>.</p>
+                <p style="margin-top: 10px;"><strong>Principios:</strong></p>
+                <ul>
+                    <li>Mínimo impacto sobre ecosistemas</li>
+                    <li>Respeto y beneficio para comunidades anfitrionas</li>
+                    <li>Educación ambiental integrada en la experiencia</li>
+                    <li>Contribución económica a la conservación</li>
+                    <li>Participación activa, no contemplación pasiva</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Vínculo con georreferenciación:</strong> El mapeo de biodiversidad permite diseñar rutas ecoturísticas que maximicen valor educativo mientras minimizan impacto ambiental.</p>
+            </div>
+
+            <h3>🎓 6. Aprendizaje Situado y Experiencial</h3>
+            <div class="info-box">
+                <p><strong>Aprendizaje Situado:</strong> Conocimiento construido en <span class="highlight">contextos auténticos</span>, no en situaciones artificiales de aula.</p>
+                <p><strong>Aprendizaje Experiencial:</strong> Conocimiento que emerge de la <span class="highlight">reflexión sobre la acción</span>, del hacer significativo.</p>
+                <p style="margin-top: 10px;"><strong>¿Por qué funciona?</strong></p>
+                <ul>
+                    <li>El cerebro aprende mejor cuando el contexto es relevante y emocional</li>
+                    <li>La práctica genera comprensión profunda, no solo memorización</li>
+                    <li>El territorio local se convierte en laboratorio vivo</li>
+                    <li>Los estudiantes se vuelven productores de conocimiento, no solo consumidores</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3>🔗 Integración de Conceptos</h3>
+                <p>Estos conceptos NO son independientes. Se articulan en una <strong>propuesta pedagógica integral:</strong></p>
+                <ul>
+                    <li><strong>Georreferenciación</strong> + <strong>Aprendizaje situado</strong> = Estudiantes mapean SU territorio local</li>
+                    <li><strong>Mapeo de biodiversidad</strong> + <strong>Pensamiento sistémico</strong> = Comprenden conexiones ecológicas</li>
+                    <li><strong>Ecoturismo</strong> + <strong>Ecoalfabetización crítica</strong> = Turismo que transforma conciencias</li>
+                    <li><strong>TIC</strong> + <strong>Educación ambiental</strong> = Innovación educativa con sentido crítico</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 3: METODOLOGÍA PASO A PASO ==================== -->
+        <div id="metodologia" class="section">
+            <h2>🛠️ Metodología: Cómo Georreferenciar y Mapear Biodiversidad</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 20px;">
+                Esta metodología es <span class="highlight-green">transferible a cualquier contexto</span>: reservas naturales, parques urbanos, zonas rurales, corredores biológicos, territorios indígenas, etc.
+            </p>
+
+            <div class="steps-container">
+                <div class="step">
+                    <h3>Preparación: Definir Objetivo y Territorio</h3>
+                    <p><strong>¿Qué vamos a mapear y por qué?</strong></p>
+                    <ul>
+                        <li>Delimitar área geográfica específica (ej: reserva, cuenca, barrio)</li>
+                        <li>Definir qué elementos registrar: especies, ecosistemas, puntos de interés, problemáticas</li>
+                        <li>Establecer preguntas de investigación (ej: ¿Qué especies están amenazadas? ¿Dónde hay contaminación?)</li>
+                        <li>Involucrar a comunidades locales desde el inicio (saberes territoriales)</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>Recopilación de Datos en Campo</h3>
+                    <p><strong>Salir al territorio con herramientas digitales</strong></p>
+                    <ul>
+                        <li>Usar app de GPS para registrar ubicación exacta (latitud/longitud)</li>
+                        <li>Tomar fotografías georreferenciadas (activar GPS en cámara)</li>
+                        <li>Identificar especies con apps como iNaturalist o PictureThis</li>
+                        <li>Entrevistar a guías locales, campesinos, indígenas sobre usos y saberes</li>
+                        <li>Registrar coordenadas de: especies observadas, cuerpos de agua, zonas degradadas, sitios sagrados, conflictos territoriales</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Ejemplo de registro:</strong></p>
+                    <div class="example-card">
+                        <p><strong>Especie:</strong> Heliconia rostrata (Platanillo)</p>
+                        <p><strong>Coordenadas:</strong> 1.4870°N, 75.6055°W</p>
+                        <p><strong>Fecha:</strong> 15/10/2024</p>
+                        <p><strong>Observaciones:</strong> Flor polinizada por colibríes. Guía local indica uso para envolver alimentos.</p>
+                        <p><strong>Foto:</strong> [imagen georreferenciada]</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>Sistematización de Información</h3>
+                    <p><strong>Organizar datos recopilados</strong></p>
+                    <ul>
+                        <li>Crear tabla de datos con columnas: Nombre, Coordenadas, Fecha, Descripción, Foto</li>
+                        <li>Usar hoja de cálculo (Excel, Google Sheets) para facilitar posterior importación</li>
+                        <li>Verificar que coordenadas estén en formato decimal (ej: 1.4870, no 1°29'13")</li>
+                        <li>Clasificar puntos por categoría: Flora, Fauna, Agua, Problemáticas, Cultura</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>Creación del Mapa Interactivo</h3>
+                    <p><strong>Usar Google My Maps (gratuito y sencillo)</strong></p>
+                    <p>Pasos detallados:</p>
+                    <ol>
+                        <li>Ir a <strong>google.com/maps</strong> y hacer clic en "Menú" → "Tus sitios" → "Mapas" → "Crear mapa"</li>
+                        <li>Nombrar el mapa (ej: "Biodiversidad del Territorio X")</li>
+                        <li>Agregar capa para cada categoría (Flora, Fauna, etc.)</li>
+                        <li>Importar datos desde hoja de cálculo o agregar puntos manualmente</li>
+                        <li>Para cada punto: agregar título, descripción, fotos, enlaces</li>
+                        <li>Personalizar íconos y colores según categorías</li>
+                        <li>Agregar líneas para senderos o polígonos para delimitar áreas</li>
+                        <li>Compartir mapa con enlace público o embebido en sitio web</li>
+                    </ol>
+                </div>
+
+                <div class="step">
+                    <h3>Análisis Sistémico</h3>
+                    <p><strong>Ir más allá del mapa: comprender conexiones</strong></p>
+                    <ul>
+                        <li>Identificar patrones: ¿Dónde se concentra la biodiversidad? ¿Dónde hay vacíos?</li>
+                        <li>Analizar relaciones: ¿Qué especies dependen de qué ecosistemas?</li>
+                        <li>Detectar amenazas: ¿Dónde hay presión humana? ¿Qué conflictos existen?</li>
+                        <li>Reconocer servicios ecosistémicos: ¿Qué beneficios provee este territorio?</li>
+                        <li>Formular preguntas críticas: ¿Quién se beneficia de la conservación? ¿Quién de la degradación?</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>Comunicación y Acción</h3>
+                    <p><strong>El mapa es una herramienta de incidencia</strong></p>
+                    <ul>
+                        <li>Compartir mapa con comunidad local, autoridades ambientales, tomadores de decisión</li>
+                        <li>Usar el mapa para diseñar rutas de ecoturismo educativo</li>
+                        <li>Generar planes de conservación basados en evidencia geográfica</li>
+                        <li>Documentar cambios a lo largo del tiempo (monitoreo)</li>
+                        <li>Articular con movimientos de defensa territorial</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Consejos Prácticos</h3>
+                <ul>
+                    <li><strong>Seguridad de datos:</strong> Cuidado al publicar coordenadas de especies en peligro (riesgo de tráfico ilegal)</li>
+                    <li><strong>Consentimiento:</strong> Pedir permiso a comunidades antes de mapear territorios ancestrales</li>
+                    <li><strong>Precisión:</strong> GPS puede tener error de 5-10 metros; suficiente para educación, no para investigación científica rigurosa</li>
+                    <li><strong>Accesibilidad:</strong> Exportar mapa en formato PDF o KML para quienes no tienen internet</li>
+                    <li><strong>Iteración:</strong> El mapeo no es un evento único, sino un proceso continuo de actualización</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 4: HERRAMIENTAS DIGITALES ==================== -->
+        <div id="herramientas" class="section">
+            <h2>💻 Herramientas Digitales para Georreferenciación y Mapeo</h2>
+
+            <p style="font-size: 1.1em; margin-bottom: 20px;">
+                Es importante distinguir entre herramientas para <span class="highlight">georreferenciar</span> (capturar coordenadas en campo) y herramientas para <span class="highlight">mapear</span> (visualizar y crear mapas interactivos). Todas son <span class="highlight-green">gratuitas o de bajo costo</span>.
+            </p>
+
+            <h3>📍 Herramientas de Georreferenciación (Captura de Coordenadas)</h3>
+            <p style="margin-bottom: 15px;">Estas herramientas se usan <strong>en campo</strong> para registrar la ubicación exacta (latitud y longitud) de especies, puntos de interés y elementos del territorio.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="icon">🚶</div>
+                    <h4>Wikiloc</h4>
+                    <p><strong>Función:</strong> Registrar senderos, rutas y tracks GPS en tiempo real</p>
+                    <p><strong>Uso:</strong> Documentar caminos recorridos, guardar waypoints de interés</p>
+                    <p><strong>Ventajas:</strong> App móvil fácil, funciona offline, exporta archivos GPX/KML</p>
+                    <a href="https://www.wikiloc.com/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">📍</div>
+                    <h4>GPS Test / GPS Status</h4>
+                    <p><strong>Función:</strong> Capturar coordenadas precisas en formato decimal</p>
+                    <p><strong>Uso:</strong> Obtener latitud/longitud exacta de un punto específico</p>
+                    <p><strong>Ventajas:</strong> Liviana, precisa, funciona sin internet</p>
+                    <p style="font-size: 0.85em; margin-top: 5px;"><em>Disponible en Android</em></p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🦋</div>
+                    <h4>iNaturalist</h4>
+                    <p><strong>Función:</strong> Identificar especies + GPS automático + base de datos científica</p>
+                    <p><strong>Uso:</strong> Fotografiar especies y georreferenciarlas automáticamente</p>
+                    <p><strong>Ventajas:</strong> IA de identificación, comunidad global, datos para investigación</p>
+                    <a href="https://www.inaturalist.org/" target="_blank" class="btn-external">Descargar →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🌿</div>
+                    <h4>PictureThis</h4>
+                    <p><strong>Función:</strong> Identificar plantas por fotografía + geolocalización</p>
+                    <p><strong>Uso:</strong> Reconocer especies vegetales con coordenadas asociadas</p>
+                    <p><strong>Ventajas:</strong> Muy preciso en identificación, interfaz intuitiva</p>
+                    <a href="https://www.picturethisai.com/" target="_blank" class="btn-external">Descargar →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🐦</div>
+                    <h4>Merlin Bird ID</h4>
+                    <p><strong>Función:</strong> Identificar aves por canto o fotografía + ubicación</p>
+                    <p><strong>Uso:</strong> Registro de avifauna con coordenadas automáticas</p>
+                    <p><strong>Ventajas:</strong> Desarrollada por Cornell Lab of Ornithology</p>
+                    <a href="https://merlin.allaboutbirds.org/" target="_blank" class="btn-external">Descargar →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">📸</div>
+                    <h4>Google Maps (Móvil)</h4>
+                    <p><strong>Función:</strong> Marcar y guardar ubicaciones mientras se recorre el territorio</p>
+                    <p><strong>Uso:</strong> Crear listas de lugares visitados con coordenadas</p>
+                    <p><strong>Ventajas:</strong> Familiar, sincroniza con My Maps, funciona offline (descargando área)</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>💡 Consejos para Georreferenciación en Campo</h4>
+                <ul>
+                    <li><strong>Activar GPS en cámara:</strong> Así todas las fotos quedan automáticamente georreferenciadas</li>
+                    <li><strong>Precisión:</strong> Los GPS de celulares tienen error de 5-10 metros (suficiente para educación ambiental)</li>
+                    <li><strong>Batería:</strong> El GPS consume mucha energía, llevar batería externa o power bank</li>
+                    <li><strong>Formato de coordenadas:</strong> Usar formato decimal (ej: 1.4854, -75.6069) para facilitar importación a mapas</li>
+                    <li><strong>Registro inmediato:</strong> Anotar coordenadas en el momento, la memoria falla</li>
+                </ul>
+            </div>
+
+            <h3>🗺️ Herramientas de Mapeo (Visualización y Creación de Mapas)</h3>
+            <p style="margin-bottom: 15px;">Estas herramientas se usan <strong>después del trabajo de campo</strong> para crear mapas interactivos con los datos georreferenciados recopilados.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="icon">🗺️</div>
+                    <h4>Google My Maps</h4>
+                    <p><strong>⭐ RECOMENDADA para iniciar</strong></p>
+                    <p><strong>Función:</strong> Crear mapas personalizados con puntos, líneas y áreas</p>
+                    <p><strong>Uso:</strong> Mapas de biodiversidad, rutas ecoturísticas, zonas de conservación</p>
+                    <p><strong>Ventajas:</strong> Gratuito, muy intuitivo, permite colaboración, importa datos desde Excel</p>
+                    <a href="https://www.google.com/maps/d/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">📍</div>
+                    <h4>StoryMap JS</h4>
+                    <p><strong>Función:</strong> Mapas narrativos que cuentan historias con texto + fotos + videos</p>
+                    <p><strong>Uso:</strong> Relatos territoriales, cronologías espaciales, historias de conservación</p>
+                    <p><strong>Ventajas:</strong> Combina mapa con narrativa, muy visual, fácil de embeber</p>
+                    <a href="https://storymap.knightlab.com/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🌍</div>
+                    <h4>Mapbox</h4>
+                    <p><strong>Función:</strong> Mapas altamente personalizables con estilos profesionales</p>
+                    <p><strong>Uso:</strong> Proyectos avanzados, visualizaciones impactantes, análisis espacial</p>
+                    <p><strong>Ventajas:</strong> Mayor control de diseño, mapas 3D, API robusta</p>
+                    <a href="https://www.mapbox.com/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🌐</div>
+                    <h4>uMap</h4>
+                    <p><strong>Función:</strong> Mapas colaborativos de código abierto sobre OpenStreetMap</p>
+                    <p><strong>Uso:</strong> Proyectos comunitarios, mapeo participativo, datos abiertos</p>
+                    <p><strong>Ventajas:</strong> Software libre, sin límites de uso, exporta en múltiples formatos</p>
+                    <a href="https://umap.openstreetmap.fr/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🛰️</div>
+                    <h4>QGIS</h4>
+                    <p><strong>Función:</strong> Software libre profesional de Sistemas de Información Geográfica (SIG)</p>
+                    <p><strong>Uso:</strong> Análisis espacial complejo, capas múltiples, cartografía profesional</p>
+                    <p><strong>Ventajas:</strong> 100% gratuito y de código abierto, comunidad global, muy potente</p>
+                    <a href="https://qgis.org/" target="_blank" class="btn-external">Descargar →</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">📊</div>
+                    <h4>Google Earth</h4>
+                    <p><strong>Función:</strong> Visualización satelital + capas de información + tours virtuales</p>
+                    <p><strong>Uso:</strong> Análisis de cambio en el tiempo, comparación histórica de territorios</p>
+                    <p><strong>Ventajas:</strong> Imágenes satelitales de alta calidad, herramienta de medición</p>
+                    <a href="https://earth.google.com/" target="_blank" class="btn-external">Acceder →</a>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3>🔐 Consideraciones Éticas y de Seguridad</h3>
+                <ul>
+                    <li><strong>Privacidad de especies amenazadas:</strong> NO publicar coordenadas exactas de especies en peligro crítico (riesgo de caza furtiva, tráfico ilegal)</li>
+                    <li><strong>Consentimiento territorial:</strong> Pedir permiso a comunidades indígenas o locales antes de mapear territorios ancestrales</li>
+                    <li><strong>Propiedad de datos:</strong> Establecer claramente quién es dueño de la información generada y cómo se usará</li>
+                    <li><strong>Uso dual de tecnología:</strong> La georreferenciación puede usarse para conservar o para explotar. Ser conscientes del poder y responsabilidad que implican estos datos</li>
+                    <li><strong>Generalizar ubicaciones sensibles:</strong> En mapas públicos, mostrar áreas generales en lugar de puntos exactos cuando sea necesario</li>
+                </ul>
+            </div>
+
+            <div class="solution-card">
+                <h3>📚 Flujo de Trabajo Recomendado</h3>
+                <p><strong>Paso 1 - EN CAMPO (Georreferenciación):</strong></p>
+                <ul>
+                    <li>Usar <strong>Wikiloc</strong> para registrar el recorrido completo</li>
+                    <li>Usar <strong>iNaturalist o PictureThis</strong> para identificar y georreferenciar especies</li>
+                    <li>Usar <strong>GPS Test</strong> si necesitas coordenadas muy precisas de un punto</li>
+                    <li>Tomar fotos con GPS activado en la cámara</li>
+                </ul>
+
+                <p style="margin-top: 15px;"><strong>Paso 2 - EN ESCRITORIO (Mapeo):</strong></p>
+                <ul>
+                    <li>Organizar datos en hoja de cálculo (Google Sheets o Excel)</li>
+                    <li>Importar coordenadas a <strong>Google My Maps</strong> para crear mapa interactivo</li>
+                    <li>Opcionalmente, usar <strong>StoryMap JS</strong> si quieres contar una historia territorial</li>
+                    <li>Compartir mapa con comunidad, autoridades, estudiantes</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>🎓 Tutoriales Recomendados</h3>
+                <ul>
+                    <li><strong>Google My Maps:</strong> Tutorial oficial de Google en YouTube (búsqueda: "Google My Maps tutorial español")</li>
+                    <li><strong>iNaturalist:</strong> Guía de inicio rápido en su sitio web (disponible en español)</li>
+                    <li><strong>StoryMap JS:</strong> Ejemplos y plantillas en Knight Lab con instrucciones paso a paso</li>
+                    <li><strong>Wikiloc:</strong> Video tutoriales de la comunidad hispanohablante</li>
+                </ul>
+                <p style="margin-top: 10px;"><em>Todos estos recursos están disponibles gratuitamente en línea.</em></p>
+            </div>
+        </div>
+
+
+        <!-- ==================== SECCIÓN 6: APLÍCALO TÚ ==================== -->
+        <div id="aplicacion" class="section">
+            <h2>✏️ Aplícalo en Tu Contexto</h2>
+
+            <div class="info-box">
+                <h3>🎯 Desafío: Crea Tu Propio Mapa de Biodiversidad</h3>
+                <p>Ahora que conoces la metodología y las herramientas, <strong>es tu turno de aplicarlas en tu territorio local</strong>.</p>
+            </div>
+
+            <h3>📝 Actividad Guiada</h3>
+            <div class="steps-container">
+                <div class="step">
+                    <h4>Elige Tu Territorio</h4>
+                    <ul>
+                        <li>¿Hay una reserva natural cerca? ¿Un parque urbano? ¿Una cuenca?</li>
+                        <li>¿Qué problemática socioambiental existe que quieras documentar?</li>
+                        <li>¿Con quién puedes aliarte? (comunidad, escuela, ONG, autoridad ambiental)</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h4>Define Tu Pregunta de Investigación</h4>
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul>
+                        <li>¿Qué especies nativas quedan en el corredor ecológico urbano?</li>
+                        <li>¿Dónde están los puntos de contaminación del río?</li>
+                        <li>¿Qué rutas de ecoturismo maximizan valor educativo y minimizan impacto?</li>
+                        <li>¿Qué conocimientos tradicionales sobre plantas se están perdiendo?</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h4>Sal al Campo</h4>
+                    <ul>
+                        <li>Descarga apps: iNaturalist, GPS Test, Google Maps</li>
+                        <li>Lleva libreta de campo (apuntes cualitativos)</li>
+                        <li>Registra TODO: especies, coordenadas, fotos, entrevistas</li>
+                        <li>Observa con ojos críticos: ¿Qué está cambiando? ¿Qué amenazas ves?</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h4>Crea Tu Mapa</h4>
+                    <ul>
+                        <li>Usa Google My Maps siguiendo los pasos de la Sección 3</li>
+                        <li>Organiza por capas (Flora, Fauna, Problemáticas, etc.)</li>
+                        <li>Agrega descripciones ricas: no solo nombres, sino historias</li>
+                        <li>Incluye fotos, enlaces, contexto cultural</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h4>Analiza Sistémicamente</h4>
+                    <ul>
+                        <li>¿Qué conexiones ves entre los puntos del mapa?</li>
+                        <li>¿Qué patrones emergen? ¿Dónde hay concentración? ¿Dónde vacíos?</li>
+                        <li>¿Qué retroalimentaciones positivas o negativas identificas?</li>
+                        <li>¿Qué causas estructurales explican lo que observas?</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h4>Comparte y Actúa</h4>
+                    <ul>
+                        <li>Presenta tu mapa a la comunidad, autoridades, medios locales</li>
+                        <li>Propón acciones concretas basadas en tu análisis</li>
+                        <li>Úsalo para diseñar rutas ecoturísticas educativas</li>
+                        <li>Actualízalo periódicamente (monitoreo)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>💡 Ideas de Proyectos Específicos</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="icon">🏫</div>
+                    <h4>Proyecto Escolar</h4>
+                    <p>"Mapa de Biodiversidad del Barrio"</p>
+                    <p>Estudiantes mapean parques, árboles urbanos, aves. Comparan con hace 20 años (entrevistas a abuelos).</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🌊</div>
+                    <h4>Proyecto Comunitario</h4>
+                    <p>"Mapa de Salud del Río X"</p>
+                    <p>Registrar puntos de contaminación, especies acuáticas, usos del agua. Evidencia para incidencia política.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🚶</div>
+                    <h4>Proyecto Ecoturístico</h4>
+                    <p>"Rutas de Interpretación Ambiental"</p>
+                    <p>Diseñar senderos con puntos de interés educativo. Formar guías locales.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🌿</div>
+                    <h4>Proyecto de Rescate Cultural</h4>
+                    <p>"Saberes Ancestrales Mapeados"</p>
+                    <p>Documentar geográficamente plantas medicinales y su uso tradicional. Preservar conocimiento en riesgo.</p>
+                </div>
+            </div>
+
+            <div class="solution-card">
+                <h3>🏆 Criterios de un Buen Mapa Ecoalfabetizador</h3>
+                <ul>
+                    <li>✅ <strong>Preciso:</strong> Coordenadas correctas, datos verificables</li>
+                    <li>✅ <strong>Rico en contexto:</strong> No solo nombres, sino historias, saberes, conexiones</li>
+                    <li>✅ <strong>Crítico:</strong> Visibiliza no solo belleza sino también problemáticas y conflictos</li>
+                    <li>✅ <strong>Sistémico:</strong> Muestra relaciones, no solo elementos aislados</li>
+                    <li>✅ <strong>Participativo:</strong> Co-creado con comunidad local</li>
+                    <li>✅ <strong>Útil:</strong> Sirve para tomar decisiones, conservar, educar, incidir</li>
+                    <li>✅ <strong>Dinámico:</strong> Se actualiza, no es un producto final estático</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ Errores Comunes a Evitar</h3>
+                <ul>
+                    <li>❌ Mapear sin involucrar a la comunidad local</li>
+                    <li>❌ Publicar coordenadas de especies en peligro sin filtros de seguridad</li>
+                    <li>❌ Hacer "extractivismo de datos" (tomar información y nunca regresar resultados)</li>
+                    <li>❌ Romantizar el territorio (solo mostrar lo "bonito", ocultar problemas)</li>
+                    <li>❌ Usar el mapa solo para la nota académica y luego olvidarlo</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>📚 Recursos Adicionales</h3>
+                <ul>
+                    <li>📖 <strong>Libro:</strong> "La trama de la vida" - Fritjof Capra (pensamiento sistémico)</li>
+                    <li>📖 <strong>Libro:</strong> "Pedagogía del oprimido" - Paulo Freire (educación crítica)</li>
+                    <li>🌐 <strong>Plataforma:</strong> Global Forest Watch (monitoreo de deforestación en tiempo real)</li>
+                    <li>🌐 <strong>Plataforma:</strong> eBird (mapeo colaborativo de aves a nivel mundial)</li>
+                    <li>🌐 <strong>Plataforma:</strong> GBIF - Global Biodiversity Information Facility (base de datos global de biodiversidad)</li>
+                </ul>
+            </div>
+
+            <blockquote>
+                "El mejor mapa de biodiversidad no es el más preciso técnicamente, sino el que transforma conciencias, fortalece comunidades y contribuye a la defensa y regeneración de los territorios."
+            </blockquote>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <h3>🌿 ¡Ahora es tu turno de cartografiar tu mundo! 🌿</h3>
+                <p style="font-size: 1.1em; margin-top: 15px;">
+                    Comparte tus mapas usando el hashtag <strong>#EcoalfabetizaciónCrítica</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 7: EVALUACIÓN Y REFLEXIÓN ==================== -->
+        <div id="evaluacion" class="section">
+            <h2>📝 Evaluación y Reflexión</h2>
+
+            <div class="info-box">
+                <h3 style="color: #1e5128; margin-top: 0;">🎯 Propósito de esta Sección</h3>
+                <p style="font-size: 1.05em;">
+                    Esta sección te invita a <strong>evaluar tu aprendizaje</strong>, <strong>reflexionar sobre la experiencia práctica</strong> 
+                    (especialmente si realizaste una salida de campo), y <strong>proyectar</strong> cómo aplicarás estos conocimientos 
+                    en tu contexto personal, profesional o comunitario.
+                </p>
+            </div>
+
+
+            <!-- ===== QUIZ INTERACTIVO ===== -->
+            <h3>🎮 Quiz Interactivo: Evalúa Tu Aprendizaje</h3>
+            
+            <div class="info-box" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-left-color: #1976d2;">
+                <p style="font-size: 1.05em;">
+                    <strong>¡Pon a prueba tus conocimientos!</strong> Responde las siguientes preguntas de opción múltiple. 
+                    Recibirás retroalimentación inmediata después de cada respuesta.
+                </p>
+            </div>
+
+            <div id="quiz-container">
+                <!-- Pregunta 1 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">1</span>
+                        ¿Qué diferencia la ecoalfabetización CRÍTICA de la educación ambiental tradicional?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q1" value="a" style="margin-right: 10px;">
+                            <span>a) Solo enseña a reciclar y ahorrar agua</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q1" value="b" style="margin-right: 10px;">
+                            <span>b) Se enfoca únicamente en el conocimiento científico técnico</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q1" value="c" style="margin-right: 10px;">
+                            <span>c) Cuestiona las causas estructurales de los problemas ambientales y busca transformación social</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q1" value="d" style="margin-right: 10px;">
+                            <span>d) Es lo mismo pero con otro nombre</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q1', 'c', 1)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q1" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">2</span>
+                        ¿Qué es el pensamiento sistémico en el contexto de biodiversidad?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q2" value="a" style="margin-right: 10px;">
+                            <span>a) Un software para crear mapas</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q2" value="b" style="margin-right: 10px;">
+                            <span>b) Listar todas las especies de un ecosistema sin conexión entre ellas</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q2" value="c" style="margin-right: 10px;">
+                            <span>c) Comprender las interrelaciones, retroalimentaciones y dinámicas del ecosistema como un todo</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q2" value="d" style="margin-right: 10px;">
+                            <span>d) Organizar información de manera ordenada</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q2', 'c', 2)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q2" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">3</span>
+                        ¿Cuál es el propósito principal de usar georreferenciación en ecoalfabetización?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q3" value="a" style="margin-right: 10px;">
+                            <span>a) Solo registrar coordenadas GPS para tener datos técnicos</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q3" value="b" style="margin-right: 10px;">
+                            <span>b) Visibilizar territorios, conectar personas con lugares, y fundamentar acciones de conservación</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q3" value="c" style="margin-right: 10px;">
+                            <span>c) Hacer mapas bonitos para presentaciones</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q3" value="d" style="margin-right: 10px;">
+                            <span>d) Cumplir con requisitos académicos</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q3', 'b', 3)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q3" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">4</span>
+                        ¿Cuál herramienta digital es más adecuada para ciencia ciudadana de biodiversidad?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q4" value="a" style="margin-right: 10px;">
+                            <span>a) Microsoft Word</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q4" value="b" style="margin-right: 10px;">
+                            <span>b) iNaturalist</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q4" value="c" style="margin-right: 10px;">
+                            <span>c) Facebook</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q4" value="d" style="margin-right: 10px;">
+                            <span>d) Google Earth (solo para visualizar mapas)</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q4', 'b', 4)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q4" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">5</span>
+                        ¿Qué implica hacer cartografía participativa con comunidades locales?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q5" value="a" style="margin-right: 10px;">
+                            <span>a) Ir al territorio, tomar datos, y nunca regresar a compartir resultados</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q5" value="b" style="margin-right: 10px;">
+                            <span>b) Co-crear mapas con la comunidad, valorar saberes locales, y usar el mapa para fortalecer el territorio</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q5" value="c" style="margin-right: 10px;">
+                            <span>c) Pedirle a la comunidad que haga todo el trabajo mientras yo observo</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q5" value="d" style="margin-right: 10px;">
+                            <span>d) Hacer el mapa solo con datos académicos sin involucrar a nadie</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q5', 'b', 5)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q5" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Pregunta 6 -->
+                <div class="quiz-question" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #e0e0e0;">
+                    <h4 style="color: #1e5128; margin-bottom: 15px;">
+                        <span style="background: #4e9f3d; color: white; padding: 5px 12px; border-radius: 50%; margin-right: 10px;">6</span>
+                        ¿Cuál es un error común que se debe evitar al mapear biodiversidad?
+                    </h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q6" value="a" style="margin-right: 10px;">
+                            <span>a) Incluir saberes tradicionales de la comunidad</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q6" value="b" style="margin-right: 10px;">
+                            <span>b) Publicar coordenadas exactas de especies en peligro sin filtros de seguridad</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q6" value="c" style="margin-right: 10px;">
+                            <span>c) Usar GPS y coordenadas precisas</span>
+                        </label>
+                        <label class="quiz-option" style="display: block; padding: 12px; margin: 8px 0; background: #f5f5f5; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="q6" value="d" style="margin-right: 10px;">
+                            <span>d) Actualizar el mapa periódicamente</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q6', 'b', 6)" style="background: #4e9f3d; color: white; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold;">
+                        Verificar Respuesta
+                    </button>
+                    <div id="feedback-q6" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+                </div>
+
+                <!-- Resultados Finales -->
+                <div id="quiz-results" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; margin-top: 30px; text-align: center; display: none; border: 3px solid #4e9f3d;">
+                    <h3 style="color: #1e5128; margin-bottom: 15px;">🎉 Resultados del Quiz</h3>
+                    <div id="score-display" style="font-size: 2em; font-weight: bold; color: #4e9f3d; margin: 20px 0;"></div>
+                    <div id="performance-message" style="font-size: 1.2em; margin: 20px 0;"></div>
+                    <button onclick="resetQuiz()" style="background: #1e5128; color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 15px;">
+                        🔄 Reintentar Quiz
+                    </button>
+                </div>
+            </div>
+
+            <div class="warning-box" style="margin-top: 30px;">
+                <p style="text-align: center; font-size: 1.05em;">
+                    💡 <strong>Tip:</strong> Si tienes dudas en alguna pregunta, revisa las secciones anteriores del recurso. 
+                    ¡El aprendizaje es un proceso iterativo!
+                </p>
+            </div>
+
+            <!-- ===== PARTE 1: REFLEXIÓN SOBRE EL APRENDIZAJE ===== -->
+            <h3>💭 Reflexión sobre tu Aprendizaje</h3>
+            
+            <div class="info-box">
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    Después de explorar este recurso, tómate un momento para reflexionar honestamente:
+                </p>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 15px 0;">
+                    <h4 style="color: #1e5128; margin-top: 0;">🤔 Preguntas Provocadoras</h4>
+                    <ul style="font-size: 1.05em; line-height: 1.8;">
+                        <li><strong>¿Cambió algo en mi forma de ver el territorio y la biodiversidad?</strong></li>
+                        <li><strong>¿Puedo identificar ahora problemáticas ambientales que antes no veía?</strong></li>
+                        <li><strong>¿Me siento capaz de crear un mapa que cuente una historia crítica del territorio?</strong></li>
+                        <li><strong>¿Comprendo que mapear puede ser un acto político de defensa territorial?</strong></li>
+                        <li><strong>¿Qué aprendizaje fue más significativo para mí y por qué?</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p style="text-align: center; font-size: 1.05em;">
+                    💡 <strong>Recuerda:</strong> No se trata de saber todo, sino de transformar la mirada. 
+                    La ecoalfabetización crítica es un proceso continuo de aprendizaje y acción.
+                </p>
+            </div>
+
+            <!-- ===== PARTE 2: REFLEXIONES SOBRE ESTE RECURSO ===== -->
+            <h3>🌿 Reflexiones sobre la Georreferenciación para la Conservación</h3>
+
+            <p style="font-size: 1.05em; margin-bottom: 20px;">
+                Después de explorar este recurso educativo, reflexiona sobre las siguientes preguntas. 
+                No hay respuestas correctas o incorrectas, solo tu percepción honesta:
+            </p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="icon">🗺️</div>
+                    <h4>¿Cómo Veo Ahora el Acto de Mapear?</h4>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>¿Comprendí que georreferenciar va más allá de ubicar puntos en un mapa?</li>
+                        <li>¿Logro ver el mapeo como una forma de contar historias del territorio?</li>
+                        <li>¿Puedo imaginarme usando estas herramientas en mi contexto?</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🔍</div>
+                    <h4>¿Qué Potencial Le Veo a Esta Práctica?</h4>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>¿Cómo podría la georreferenciación ayudar a proteger biodiversidad en mi región?</li>
+                        <li>¿Qué especies o ecosistemas cercanos a mí necesitan ser visibilizados?</li>
+                        <li>¿Quién debería tener acceso a estas herramientas en mi comunidad?</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">💭</div>
+                    <h4>¿Qué Me Provocó Este Enfoque Crítico?</h4>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>¿Me cuestioné sobre quién se beneficia o perjudica con los datos ambientales?</li>
+                        <li>¿Entendí la dimensión política de mapear la biodiversidad?</li>
+                        <li>¿Cambió algo en mi forma de ver la tecnología y la conservación?</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="icon">🚀</div>
+                    <h4>¿Qué Aplicaciones Visualizo?</h4>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>¿En qué proyectos educativos podría usar estas herramientas?</li>
+                        <li>¿Cómo podría involucrar a estudiantes o comunidades en el mapeo?</li>
+                        <li>¿Qué problemática ambiental de mi entorno podría documentar así?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="critical-box">
+                <h4>🔥 Pregunta Crítica para el Diálogo</h4>
+                <p style="font-size: 1.1em; margin-bottom: 15px;">
+                    <strong>¿Cómo puede la georreferenciación convertirse en una herramienta de defensa territorial 
+                    y no solo en un ejercicio técnico de recolección de datos?</strong>
+                </p>
+                <p>Considera:</p>
+                <ul>
+                    <li>¿Qué territorios en Colombia necesitan ser mapeados urgentemente y por qué?</li>
+                    <li>¿Cómo garantizar que el conocimiento generado beneficie a las comunidades locales?</li>
+                    <li>¿Qué riesgos existen al publicar información sensible sobre biodiversidad?</li>
+                    <li>¿Cómo articular el mapeo científico con los saberes ancestrales del territorio?</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px; background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); border-left-color: #ff6f00;">
+                <h4 style="color: #e65100;">💬 Debate Colectivo: Preguntas Críticas</h4>
+                <p style="font-size: 1.05em; margin-bottom: 25px;">
+                    Estas preguntas invitan a una reflexión profunda. Puedes responderlas mentalmente, 
+                    escribir tus ideas, o usarlas para generar conversación en grupo.
+                </p>
+
+                <!-- Pregunta 1 -->
+                <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff6f00;">
+                    <h4 style="color: #1e5128; margin-top: 0;">❓ Pregunta 1</h4>
+                    <p style="font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 15px;">
+                        ¿Qué diferencia hay entre "mapear para conocer" y "mapear para transformar"?
+                    </p>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">
+                            💭 <em>Mi respuesta / reflexión:</em>
+                        </p>
+                        <div style="background: white; min-height: 80px; padding: 10px; border-radius: 5px; border: 1px dashed #ccc;">
+                            <span style="color: #999; font-style: italic;">[Espacio para tus ideas...]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff6f00;">
+                    <h4 style="color: #1e5128; margin-top: 0;">❓ Pregunta 2</h4>
+                    <p style="font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 15px;">
+                        ¿Cómo evitar que el mapeo de biodiversidad se convierta en "extractivismo de datos"?
+                    </p>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">
+                            💭 <em>Mi respuesta / reflexión:</em>
+                        </p>
+                        <div style="background: white; min-height: 80px; padding: 10px; border-radius: 5px; border: 1px dashed #ccc;">
+                            <span style="color: #999; font-style: italic;">[Espacio para tus ideas...]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff6f00;">
+                    <h4 style="color: #1e5128; margin-top: 0;">❓ Pregunta 3</h4>
+                    <p style="font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 15px;">
+                        ¿Quién debería tener el control de los datos ambientales: instituciones, comunidades, o ambos?
+                    </p>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">
+                            💭 <em>Mi respuesta / reflexión:</em>
+                        </p>
+                        <div style="background: white; min-height: 80px; padding: 10px; border-radius: 5px; border: 1px dashed #ccc;">
+                            <span style="color: #999; font-style: italic;">[Espacio para tus ideas...]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff6f00;">
+                    <h4 style="color: #1e5128; margin-top: 0;">❓ Pregunta 4</h4>
+                    <p style="font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 15px;">
+                        ¿Cómo puede la ecoalfabetización crítica cambiar nuestra relación con el territorio?
+                    </p>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">
+                            💭 <em>Mi respuesta / reflexión:</em>
+                        </p>
+                        <div style="background: white; min-height: 80px; padding: 10px; border-radius: 5px; border: 1px dashed #ccc;">
+                            <span style="color: #999; font-style: italic;">[Espacio para tus ideas...]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #ff9800;">
+                    <p style="font-size: 0.95em; color: #e65100;">
+                        💡 <strong>Sugerencia:</strong> Si estás en un contexto grupal, estas preguntas pueden ser el punto de partida 
+                        para una conversación enriquecedora. No hay respuestas únicas: el valor está en el debate y la diversidad de perspectivas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ===== PARTE 3: DESAFÍOS Y PERSPECTIVAS ===== -->
+            <h3>⚡ Desafíos y Oportunidades de la Georreferenciación Crítica</h3>
+
+            <div class="info-box">
+                <h4>🧗 Desafíos que Identifico</h4>
+                <p>Después de revisar este recurso, ¿qué obstáculos o limitaciones veo para implementar 
+                estas prácticas de georreferenciación crítica?</p>
+                
+                <div style="margin: 15px 0;">
+                    <strong>Reflexiona sobre:</strong>
+                    <ul>
+                        <li>Barreras tecnológicas (acceso a dispositivos, conectividad, conocimientos técnicos)</li>
+                        <li>Desafíos sociales (participación comunitaria, confianza, diálogo de saberes)</li>
+                        <li>Limitaciones institucionales (políticas, recursos, apoyo académico)</li>
+                        <li>Dilemas éticos (privacidad de datos, protección de especies, uso de información)</li>
+                        <li>Complejidad conceptual (pensamiento sistémico, análisis crítico)</li>
+                    </ul>
+                </div>
+
+                <h4 style="margin-top: 25px;">💡 Oportunidades que Vislumbro</h4>
+                <p style="font-style: italic;">
+                    A pesar de los desafíos, ¿qué posibilidades y potencialidades veo en esta práctica 
+                    para la educación ambiental y la conservación en nuestro contexto?
+                </p>
+            </div>
+
+            <!-- ===== PARTE 4: CIERRE REFLEXIVO ===== -->
+            <h3>🌿 Síntesis Personal</h3>
+
+            <div class="info-box" style="background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); border-left-color: #00897b;">
+                <p style="font-size: 1.05em; margin-bottom: 15px;">
+                    <strong>Para cerrar esta experiencia de aprendizaje:</strong>
+                </p>
+                <p>
+                    Tómate un momento para escribir una reflexión personal sobre lo que este recurso te dejó. 
+                    Puede ser en forma de carta, poema, lista de ideas, o simplemente pensamientos sueltos.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>Algunas ideas para tu síntesis:</strong>
+                </p>
+                <ul>
+                    <li>¿Qué idea o concepto me resonó más y por qué?</li>
+                    <li>¿Qué territorio cercano a mí merece ser mapeado y protegido?</li>
+                    <li>¿Cómo podría aplicar esta perspectiva crítica en mi práctica profesional/académica?</li>
+                    <li>¿Qué conversaciones se abrieron en mí después de explorar este recurso?</li>
+                    <li>¿Qué me comprometo a hacer diferente a partir de ahora?</li>
+                </ul>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #00897b;">
+                    <p style="font-style: italic; color: #555; text-align: center;">
+                        "Después de este recorrido por la georreferenciación crítica..."
+                    </p>
+                    <p style="text-align: center; margin-top: 15px; color: #999;">
+                        [Espacio para tu reflexión personal]
+                    </p>
+                </div>
+            </div>
+
+            <!-- ===== COMPARTIR EXPERIENCIA ===== -->
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 25px; border-radius: 10px; margin-top: 30px; border-left: 5px solid #8e24aa;">
+                <h4 style="color: #6a1b9a; margin-top: 0;">📢 Diálogo Colectivo</h4>
+                <p>
+                    Si estás explorando este recurso en grupo, considera organizar un espacio de diálogo 
+                    donde cada persona comparta sus reflexiones, dudas e inquietudes.
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>El aprendizaje se profundiza en comunidad.</strong> Compartir perspectivas diversas 
+                    enriquece la comprensión de todos sobre la ecoalfabetización crítica y la georreferenciación como 
+                    herramienta de transformación.
+                </p>
+                <p style="margin-top: 10px; font-style: italic;">
+                    Usa el hashtag <strong>#EcoalfabetizaciónCrítica</strong> si deseas conectar con otros en redes sociales.
+                </p>
+            </div>
+
+            <!-- ===== RECURSOS ADICIONALES ===== -->
+            <div class="info-box" style="margin-top: 30px;">
+                <h4>📚 Lecturas Complementarias para Profundizar</h4>
+                <ul>
+                    <li>📖 <strong>"Pedagogía de la Esperanza"</strong> - Paulo Freire (sobre educación transformadora)</li>
+                    <li>📖 <strong>"Ecoalfabetización"</strong> - David W. Orr (fundamentos del concepto)</li>
+                    <li>📖 <strong>"Epistemologías del Sur"</strong> - Boaventura de Sousa Santos (sobre saberes no hegemónicos)</li>
+                    <li>📄 <strong>"Cartografía Social"</strong> - Metodologías participativas (buscar guías del CINEP/PPP o similar)</li>
+                </ul>
+            </div>
+
+            <!-- ===== MENSAJE FINAL ===== -->
+            <blockquote style="border-left-color: #4e9f3d; font-size: 1.1em; margin-top: 30px;">
+                "El mapa es solo el comienzo. La transformación sucede cuando lo que mapeamos 
+                cambia nuestra forma de habitar el mundo."
+                <footer style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                    — Inspirado en la pedagogía crítica y la ecoalfabetización
+                </footer>
+            </blockquote>
+
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%); border-radius: 15px;">
+                <h3 style="color: #558b2f;">🌿✨ ¡Gracias por Recorrer Este Camino de Aprendizaje! ✨🌿</h3>
+                <p style="font-size: 1.05em; margin-top: 15px; color: #33691e;">
+                    Que tus mapas sean semillas de conciencia, tus datos sean herramientas de justicia, 
+                    y tu aprendizaje sea motor de transformación socioambiental.
+                </p>
+                <p style="margin-top: 20px; font-size: 0.95em; font-style: italic; color: #689f38;">
+                    "Cartografiar el territorio es también cartografiar nuestra responsabilidad."
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== METADATOS Y CRÉDITOS ==================== -->
+        <div style="background: #263238; color: white; padding: 30px; border-radius: 10px; margin-top: 30px;">
+            <h3 style="color: #4e9f3d; margin-bottom: 15px;">📋 Metadatos del Recurso</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><strong>Título:</strong> Georreferenciación para la Ecoalfabetización Crítica: Mapeo de Biodiversidad como Herramienta de Transformación Socioambiental</li>
+                <li><strong>Autora:</strong> Yeimy Patricia Meneses Vanegas</li>
+                <li><strong>Programa:</strong> Estudiante del Doctorado en Educación y Cultura Ambiental, Universidad de la Amazonia</li>
+                <li><strong>Electiva:</strong> TIC en Educación Ambiental</li>
+                <li><strong>Tema:</strong> Georreferenciación y Mapeo de la Biodiversidad</li>
+                <li><strong>Año:</strong> 2025</li>
+                <li><strong>Licencia:</strong> Recurso Educativo Abierto (REA) - Uso libre con atribución</li>
+                <li><strong>Formato:</strong> HTML interactivo autónomo</li>
+                <li><strong>Público objetivo:</strong> Docentes, estudiantes, comunidades, gestores ambientales</li>
+                <li><strong>Nivel educativo:</strong> Secundaria, Universidad, Educación comunitaria</li>
+            </ul>
+
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                © 2025 - Recurso desarrollado por <strong>Yeimy Patricia Meneses Vanegas</strong> en el marco del Doctorado en Educación y Cultura Ambiental, Universidad de la Amazonia, Colombia.
+                Diseñado para ser libremente usado, adaptado y compartido con fines educativos.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Actualizar botones activos
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Scroll suave al inicio de la sección
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Efecto de aparición suave al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeSection = document.querySelector('.section.active');
+            if (activeSection) {
+                activeSection.style.opacity = '0';
+                setTimeout(() => {
+                    activeSection.style.transition = 'opacity 0.5s ease';
+                    activeSection.style.opacity = '1';
+                }, 100);
+            }
+        });
+
+        // Mensaje de consola educativo
+        console.log('%c🌿 Georreferenciación para la Ecoalfabetización Crítica', 'color: #4e9f3d; font-size: 16px; font-weight: bold;');
+        console.log('%c¡Gracias por usar este recurso educativo!', 'color: #1e5128; font-size: 14px;');
+        console.log('%cRecuerda: Mapear es un acto político de visibilización y defensa territorial.', 'color: #666; font-size: 12px; font-style: italic;');
+
+        // ===== FUNCIONES DEL QUIZ INTERACTIVO =====
+        let quizScore = 0;
+        let questionsAnswered = 0;
+        const totalQuestions = 6;
+
+        const feedbackMessages = {
+            q1: {
+                correct: "✅ ¡Correcto! La ecoalfabetización crítica va más allá de acciones individuales y cuestiona las estructuras de poder que generan crisis ambientales. No solo busca informar, sino transformar conciencias y realidades.",
+                incorrect: "❌ No exactamente. La ecoalfabetización crítica se diferencia porque cuestiona las causas estructurales de los problemas ambientales (no solo síntomas) y busca transformación social, no solo cambios de conducta individual."
+            },
+            q2: {
+                correct: "✅ ¡Excelente! El pensamiento sistémico nos permite ver el ecosistema como una red de relaciones interdependientes, donde cada elemento afecta y es afectado por otros. Es clave para entender la complejidad ambiental.",
+                incorrect: "❌ Incorrecto. El pensamiento sistémico no es una herramienta o técnica, sino una forma de comprender la realidad: ver conexiones, retroalimentaciones, y dinámicas del ecosistema como un todo integrado."
+            },
+            q3: {
+                correct: "✅ ¡Perfecto! La georreferenciación en ecoalfabetización no es solo técnica: es una herramienta política para visibilizar territorios invisibilizados, conectar personas con sus lugares, y fundamentar acciones de defensa y conservación.",
+                incorrect: "❌ No es correcto. La georreferenciación crítica va más allá de lo técnico o estético: busca visibilizar territorios, conectar personas con lugares significativos, y generar evidencia para la conservación y defensa territorial."
+            },
+            q4: {
+                correct: "✅ ¡Correcto! iNaturalist es una plataforma de ciencia ciudadana diseñada específicamente para registrar observaciones de biodiversidad con georreferenciación, identificación colaborativa y datos abiertos para la ciencia.",
+                incorrect: "❌ Incorrecto. iNaturalist es la herramienta correcta: es una app y plataforma global de ciencia ciudadana para registrar biodiversidad con foto, ubicación GPS e identificación colaborativa. Las otras opciones no tienen esta funcionalidad."
+            },
+            q5: {
+                correct: "✅ ¡Excelente! La cartografía participativa es un proceso horizontal de co-creación donde se valoran los saberes locales, se comparten resultados, y el mapa se convierte en herramienta de empoderamiento comunitario.",
+                incorrect: "❌ No es correcto. La cartografía participativa implica co-crear mapas CON la comunidad (no solo para ella), valorar saberes tradicionales, compartir resultados, y usar el mapa como herramienta de fortalecimiento territorial."
+            },
+            q6: {
+                correct: "✅ ¡Correcto! Publicar coordenadas exactas de especies en peligro puede facilitar la caza furtiva, tráfico de especies o extracción ilegal. ¿Cómo proteger esta información en My Maps? 1) Usar permisos de visualización restringidos (solo personas específicas), 2) Difuminar coordenadas (redondear a nivel de kilómetro en lugar de metros exactos), 3) Crear capas separadas públicas/privadas (especies comunes públicas, especies en peligro privadas), 4) En la descripción evitar detalles que permitan ubicación exacta.",
+                incorrect: "❌ Incorrecto. El error común es publicar coordenadas exactas de especies en peligro sin protección, ya que esto puede facilitar caza furtiva o tráfico. En Google My Maps puedes proteger datos mediante: permisos de visualización restringidos, difuminación de coordenadas (redondear ubicaciones), y capas separadas (público/privado). Las otras opciones son buenas prácticas que SÍ deben hacerse."
+            }
+        };
+
+        function checkAnswer(questionName, correctAnswer, questionNumber) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+            
+            if (!selected) {
+                feedbackDiv.style.display = 'block';
+                feedbackDiv.style.background = '#fff3cd';
+                feedbackDiv.style.borderLeft = '4px solid #ffc107';
+                feedbackDiv.style.color = '#856404';
+                feedbackDiv.innerHTML = '⚠️ Por favor selecciona una respuesta antes de verificar.';
+                return;
+            }
+
+            const userAnswer = selected.value;
+            const isCorrect = userAnswer === correctAnswer;
+
+            // Marcar como respondida solo una vez
+            if (feedbackDiv.dataset.answered !== 'true') {
+                questionsAnswered++;
+                feedbackDiv.dataset.answered = 'true';
+                if (isCorrect) {
+                    quizScore++;
+                }
+            } else {
+                // Si ya fue respondida, ajustar el puntaje según la nueva respuesta
+                const wasCorrectBefore = feedbackDiv.dataset.wasCorrect === 'true';
+                if (wasCorrectBefore && !isCorrect) {
+                    quizScore--;
+                } else if (!wasCorrectBefore && isCorrect) {
+                    quizScore++;
+                }
+            }
+
+            feedbackDiv.dataset.wasCorrect = isCorrect.toString();
+
+            // Mostrar feedback
+            feedbackDiv.style.display = 'block';
+            if (isCorrect) {
+                feedbackDiv.style.background = 'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)';
+                feedbackDiv.style.borderLeft = '4px solid #28a745';
+                feedbackDiv.style.color = '#155724';
+                feedbackDiv.innerHTML = feedbackMessages[questionName].correct;
+            } else {
+                feedbackDiv.style.background = 'linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%)';
+                feedbackDiv.style.borderLeft = '4px solid #dc3545';
+                feedbackDiv.style.color = '#721c24';
+                feedbackDiv.innerHTML = feedbackMessages[questionName].incorrect;
+            }
+
+            // Deshabilitar opciones después de responder
+            const options = document.querySelectorAll(`input[name="${questionName}"]`);
+            options.forEach(option => {
+                option.disabled = false; // Permitir cambiar respuesta
+            });
+
+            // Mostrar resultados si todas las preguntas fueron respondidas
+            if (questionsAnswered === totalQuestions) {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const resultsDiv = document.getElementById('quiz-results');
+            const scoreDisplay = document.getElementById('score-display');
+            const performanceMessage = document.getElementById('performance-message');
+
+            resultsDiv.style.display = 'block';
+            scoreDisplay.textContent = `${quizScore} / ${totalQuestions}`;
+
+            const percentage = (quizScore / totalQuestions) * 100;
+
+            if (percentage === 100) {
+                performanceMessage.innerHTML = `
+                    <p style="color: #1e5128;"><strong>🌟 ¡EXCELENTE! 🌟</strong></p>
+                    <p>¡Felicitaciones! Dominas completamente los conceptos de ecoalfabetización crítica y georreferenciación. 
+                    Estás listo/a para aplicar estos conocimientos en proyectos reales de transformación socioambiental.</p>
+                `;
+            } else if (percentage >= 80) {
+                performanceMessage.innerHTML = `
+                    <p style="color: #2e7d32;"><strong>🎉 ¡MUY BIEN! 🎉</strong></p>
+                    <p>Tienes una comprensión sólida de los conceptos clave. Con un poco más de práctica y profundización, 
+                    serás un experto en cartografía crítica para la ecoalfabetización.</p>
+                `;
+            } else if (percentage >= 60) {
+                performanceMessage.innerHTML = `
+                    <p style="color: #f57c00;"><strong>👍 BUEN TRABAJO 👍</strong></p>
+                    <p>Vas por buen camino, pero te recomendamos revisar algunas secciones del recurso para fortalecer tus conocimientos. 
+                    Presta especial atención a los conceptos de pensamiento sistémico y cartografía participativa.</p>
+                `;
+            } else {
+                performanceMessage.innerHTML = `
+                    <p style="color: #c62828;"><strong>📚 SIGUE APRENDIENDO 📚</strong></p>
+                    <p>Te sugerimos revisar cuidadosamente todas las secciones del recurso, especialmente los conceptos fundamentales de 
+                    ecoalfabetización crítica y georreferenciación. ¡No te desanimes! El aprendizaje es un proceso.</p>
+                `;
+            }
+
+            // Scroll suave hacia los resultados
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            // Reiniciar variables
+            quizScore = 0;
+            questionsAnswered = 0;
+
+            // Limpiar todas las respuestas y feedback
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = `q${i}`;
+                const radios = document.querySelectorAll(`input[name="${questionName}"]`);
+                radios.forEach(radio => {
+                    radio.checked = false;
+                    radio.disabled = false;
+                });
+
+                const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+                feedbackDiv.style.display = 'none';
+                feedbackDiv.dataset.answered = 'false';
+                feedbackDiv.dataset.wasCorrect = 'false';
+            }
+
+            // Ocultar resultados
+            document.getElementById('quiz-results').style.display = 'none';
+
+            // Scroll al inicio del quiz
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Mejorar la experiencia visual al seleccionar opciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('mouseover', function() {
+                    this.style.background = '#e3f2fd';
+                    this.style.transform = 'translateX(5px)';
+                });
+                option.addEventListener('mouseout', function() {
+                    this.style.background = '#f5f5f5';
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
